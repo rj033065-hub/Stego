@@ -1,0 +1,39 @@
+.env
+.env.*
+!.env.example
+!.env.local.example
+.envrc
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# JavaScript dependencies and Next.js output
+node_modules/
+.next/
+.turbo/
+
+# Build and temporary output
+build/
+dist/
+*.tsbuildinfo
+*.log
+tmp/
+temp/
+.cache/
+
+# Evidence and reports containing potentially sensitive data
+evidence/
+uploads/
+recovered/
+reports/
+investigation.*
+*hidden*.png
+*-recovered.*
+*.carved

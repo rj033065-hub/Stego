@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --surface: #111111;
+  --elevated: #171717;
+  --foreground: #f5f5f5;
+  --muted: #a1a1aa;
+  --gold: #c58b3a;
+  --gold-light: #d6a45c;
+  --border: #292929;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  color: #0a0a0a;
+  background: #d6a45c;
+}
+
+.app-surface {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.app-surface-raised {
+  border: 1px solid #303030;
+  background: var(--elevated);
+}
+
+.field-control {
+  width: 100%;
+  border: 1px solid #363636;
+  border-radius: 0.375rem;
+  background: #0d0d0d;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field-control:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgb(197 139 58 / 18%);
+}
+
+.field-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.375rem;
+  background: var(--gold);
+  color: #100d08;
+  font-weight: 600;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.gold-button:hover:not(:disabled) {
+  border-color: var(--gold-light);
+  background: var(--gold-light);
+}
+
+.gold-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.gold-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #3a3a3a;
+  border-radius: 0.375rem;
+  background: #141414;
+  color: #e4e4e7;
+  font-weight: 500;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.outline-button:hover:not(:disabled) {
+  border-color: #72552d;
+  background: #1b1813;
+  color: var(--gold-light);
+}
+
+.outline-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.eyebrow {
+  color: var(--gold-light);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.muted-copy {
+  color: var(--muted);
+}
+
+.app-scrollbar {
+  scrollbar-color: #39342b #111;
+  scrollbar-width: thin;
+}
+
+/* tree background renders on canvas — no extra CSS class needed */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
